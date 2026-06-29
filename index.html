@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>قولدن هوست - التأشيرات</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green:#22C55E; --green-d:#16A34A;
+  --blue:#3B82F6; --blue-d:#2563EB;
+  --red:#EF4444;
+  --bd:#E5E7EB; --tx:#111827; --mt:#6B7280; --bg:#F8FAFC;
+  --sb-bg:#1F2937; --sb-hover:#374151;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Tajawal',sans-serif; background:var(--bg); color:var(--tx); font-size:14px; }
+
+.page { display:grid; grid-template-columns:1fr 240px; min-height:100vh; page-break-after:always; }
+
+/* SIDEBAR */
+.sb { background:var(--sb-bg); color:#E5E7EB; padding-top:8px; }
+.sb-i { padding:11px 18px; display:flex; align-items:center; gap:10px; font-size:13px; cursor:pointer; color:#D1D5DB; }
+.sb-i:hover { background:var(--sb-hover); }
+.sb-i.exp { background:rgba(34,197,94,.1); color:#86EFAC; }
+.sb-i .ar { margin-right:auto; opacity:.5; font-size:9px; }
+.sb-i.exp .ar { transform:rotate(180deg); }
+.sb-sub { background:#111827; }
+.sb-sub-i { padding:9px 18px 9px 38px; font-size:12px; color:#9CA3AF; cursor:pointer; }
+.sb-sub-i.a { color:var(--green); font-weight:700; }
+
+.top { background:white; padding:14px 24px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--bd); }
+
+.content { padding:24px; background:var(--bg); }
+
+.page-head { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:20px; }
+.page-head h1 { font-size:20px; font-weight:800; }
+.page-head .crumb { font-size:13px; color:var(--mt); margin-top:4px; }
+.page-head .actions { display:flex; gap:10px; }
+
+.btn { padding:10px 20px; border-radius:6px; border:none; font-family:inherit; font-weight:700; font-size:13px; cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
+.btn-green { background:var(--green); color:white; }
+.btn-blue { background:var(--blue); color:white; }
+.btn-bd { background:white; border:1px solid var(--bd); color:var(--tx); padding:9px 18px; }
+.btn-red { background:var(--red); color:white; }
+
+.card { background:white; border-radius:8px; padding:24px; box-shadow:0 1px 2px rgba(0,0,0,.04); margin-bottom:20px; }
+
+/* FILTER */
+.f-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px 24px; }
+.f-row { display:flex; flex-direction:column; gap:6px; }
+.f-row label { font-size:13px; font-weight:600; }
+.f-row label .req { color:var(--red); }
+.f-row .input, .f-row select { padding:10px 12px; border:1px solid var(--bd); border-radius:6px; background:white; font-family:inherit; font-size:13px; color:var(--mt); outline:none; }
+.f-row select { appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M3 5l3 3 3-3' stroke='%236B7280' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:left 12px center; padding-left:30px; }
+.f-actions { display:flex; justify-content:flex-end; margin-top:20px; }
+.btn-search { background:var(--blue); color:white; padding:10px 60px; border:none; border-radius:6px; font-family:inherit; font-weight:700; font-size:13px; cursor:pointer; }
+
+/* TABLE */
+.tbl { width:100%; border-collapse:collapse; font-size:13px; }
+.tbl th { padding:14px 12px; text-align:right; font-weight:600; color:var(--mt); font-size:12px; border-bottom:1px solid var(--bd); }
+.tbl td { padding:18px 12px; border-bottom:1px dashed #F3F4F6; vertical-align:middle; }
+.tbl .check { width:18px; height:18px; border:1px solid var(--bd); border-radius:3px; display:inline-block; vertical-align:middle; }
+.tbl .code-cell { color:var(--blue); font-weight:700; }
+.tbl .user-cell { display:flex; align-items:center; gap:10px; }
+.tbl .av { width:34px; height:34px; background:linear-gradient(135deg,#FEF3C7,#FCD34D); border-radius:50%; display:grid; place-items:center; flex-shrink:0; }
+.tbl .av-i { width:22px; height:22px; background:white; border-radius:4px; display:grid; place-items:center; font-weight:900; font-size:11px; color:#92400E; }
+.tbl .nm { font-weight:600; font-size:13px; }
+.tbl .em { font-size:11px; color:var(--mt); margin-top:2px; }
+
+.tag { display:inline-block; padding:5px 14px; border-radius:5px; font-size:11px; font-weight:700; }
+.tag.green-bg { background:#D1FAE5; color:#065F46; }
+.tag.red-bg { background:#FEE2E2; color:#991B1B; }
+.tag.yellow-bg { background:#FEF3C7; color:#92400E; }
+.tag.purple-bg { background:#EDE9FE; color:#5B21B6; }
+.tag.blue-bg { background:#DBEAFE; color:#1E40AF; }
+.tag .sub-text { display:block; font-size:9px; font-weight:500; opacity:.85; margin-top:2px; }
+
+.flag { display:inline-flex; align-items:center; gap:6px; }
+.fl { width:20px; height:14px; border-radius:2px; flex-shrink:0; display:inline-block; border:1px solid rgba(0,0,0,.05); }
+.fl.us { background:linear-gradient(180deg,#B22234 50%,#3C3B6E 50%); }
+.fl.uk { background:linear-gradient(135deg,#012169,#C8102E,white); }
+.fl.fr { background:linear-gradient(90deg,#002395 33%,white 33% 66%,#ED2939 66%); }
+.fl.de { background:linear-gradient(180deg,#000 33%,#DD0000 33% 66%,#FFCE00 66%); }
+.fl.es { background:linear-gradient(180deg,#AA151B 25%,#F1BF00 25% 75%,#AA151B 75%); }
+.fl.it { background:linear-gradient(90deg,#009246 33%,white 33% 66%,#CE2B37 66%); }
+.fl.ca { background:linear-gradient(90deg,#FF0000 25%,white 25% 75%,#FF0000 25%); }
+.fl.nl { background:linear-gradient(180deg,#AE1C28 33%,white 33% 66%,#21468B 66%); }
+.fl.cy { background:linear-gradient(180deg,white 60%,#005EB8 60%); }
+.fl.ru { background:linear-gradient(180deg,white 33%,#0039A6 33% 66%,#D52B1E 66%); }
+.fl.tz { background:linear-gradient(135deg,#1EB53A,#FCD116,#00A3DD); }
+.fl.cl { background:linear-gradient(180deg,white 50%,#D52B1E 50%); }
+.fl.my { background:repeating-linear-gradient(180deg,#CC0001 0 4px,white 4px 8px); }
+.fl.sg { background:linear-gradient(180deg,#EF3340 50%,white 50%); }
+.fl.vn { background:#DA251D; }
+.fl.in { background:linear-gradient(180deg,#FF9933 33%,white 33% 66%,#138808 66%); }
+
+.act-btn { padding:5px 12px; border-radius:5px; background:#F3F4F6; color:var(--tx); font-family:inherit; font-size:12px; border:none; cursor:pointer; margin-left:5px; font-weight:600; }
+.act-btn:hover { background:var(--blue); color:white; }
+.act-btn.del { color:var(--red); }
+.act-btn.del:hover { background:var(--red); color:white; }
+.act-btn.view { background:var(--blue); color:white; }
+
+.price { font-weight:800; color:var(--green-d); font-family:monospace; font-size:14px; }
+
+/* COUNTRY EDIT */
+.section-h { font-size:14px; font-weight:800; margin:20px 0 12px; padding-bottom:8px; border-bottom:1px solid #F3F4F6; }
+.section-h:first-child { margin-top:0; }
+.fld { display:flex; flex-direction:column; gap:5px; margin-bottom:14px; }
+.fld label { font-size:12px; font-weight:600; }
+.fld input, .fld select, .fld textarea { padding:9px 12px; border:1px solid var(--bd); border-radius:6px; font-family:inherit; font-size:13px; outline:none; }
+.fld textarea { min-height:80px; resize:vertical; }
+.form-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+
+.toggle-row { display:flex; align-items:center; gap:12px; padding:10px 0; font-size:13px; }
+.toggle { width:38px; height:22px; background:var(--green); border-radius:11px; position:relative; cursor:pointer; flex-shrink:0; }
+.toggle::after { content:''; position:absolute; top:2px; left:2px; width:18px; height:18px; background:white; border-radius:50%; }
+.toggle.off { background:#D1D5DB; }
+.toggle.off::after { right:2px; left:auto; }
+
+.chk-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.chk { display:flex; align-items:center; gap:8px; padding:10px 12px; border:1px solid var(--bd); border-radius:6px; font-size:13px; cursor:pointer; }
+.chk.on { background:#F0FDF4; border-color:var(--green); }
+.chk-b { width:16px; height:16px; border-radius:3px; border:1.5px solid #D1D5DB; display:grid; place-items:center; flex-shrink:0; font-size:10px; }
+.chk.on .chk-b { background:var(--green); border-color:var(--green); color:white; }
+
+.btn-row { display:flex; gap:8px; justify-content:flex-end; padding-top:16px; border-top:1px solid #F3F4F6; margin-top:16px; }
+
+/* ORDER DETAIL */
+.detail-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.det-block { background:#FAFBFC; border:1px solid var(--bd); border-radius:8px; padding:16px; }
+.det-block h3 { font-size:13px; font-weight:800; margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid var(--bd); }
+.det-row { display:flex; justify-content:space-between; padding:7px 0; font-size:13px; border-bottom:1px solid #F3F4F6; }
+.det-row:last-child { border-bottom:none; }
+.det-row .l { color:var(--mt); }
+.det-row .v { font-weight:700; }
+
+.docs-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+.doc { padding:9px 12px; border-radius:6px; display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:600; }
+.doc.up { background:#ECFDF5; border:1px solid #A7F3D0; color:#065F46; }
+.doc.miss { background:#FFFBEB; border:1px solid #FCD34D; color:#92400E; }
+
+.timeline { padding:6px 0; }
+.tl-i { display:flex; align-items:center; gap:10px; padding:8px 0; font-size:13px; }
+.tl-d { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+.tl-d.don { background:var(--green); }
+.tl-d.cur { background:var(--blue); box-shadow:0 0 0 4px #DBEAFE; }
+.tl-d.pn { background:#E5E7EB; }
+.tl-i.pn { color:var(--mt); }
+.tl-i .tm { margin-right:auto; color:var(--mt); font-size:11px; }
+</style>
+</head>
+<body>
+
+<!-- ========== PAGE 1: ORDERS PAGE ========== -->
+<div class="page">
+  <div>
+    <div class="top"><div></div><h2 style="font-size:14px; font-weight:700;">طلبات التأشيرات</h2></div>
+
+    <div class="content">
+      <div class="page-head">
+        <div>
+          <h1>طلبات التأشيرات</h1>
+          <div class="crumb">الصفحة الرئيسية - التأشيرات - الطلبات</div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-green">تصدير الى ملف csv</button>
+          <button class="btn btn-blue">+ اضافة طلب تأشيرة</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="f-grid">
+          <div class="f-row"><label>رقم الطلب <span class="req">*</span></label><input class="input" placeholder="رقم الطلب"></div>
+          <div class="f-row"><label>حالة الطلب <span class="req">*</span></label><select><option>حالة الطلب</option></select></div>
+          <div class="f-row"><label></label><input class="input" placeholder="بحث"></div>
+          <div class="f-row"><label>المستخدم <span class="req">*</span></label><input class="input" placeholder="المستخدمين"></div>
+          <div class="f-row"><label>الدولة <span class="req">*</span></label><select><option>اختر الدولة</option></select></div>
+          <div class="f-row"><label>نوع التأشيرة <span class="req">*</span></label><select><option>سياحية / دراسية / عمل</option></select></div>
+          <div class="f-row"><label>التاريخ من <span class="req">*</span></label><input class="input" placeholder="التاريخ من"></div>
+          <div class="f-row"><label>التاريخ الى <span class="req">*</span></label><input class="input" placeholder="التاريخ الى"></div>
+          <div class="f-row"><label></label><input class="input" placeholder=""></div>
+        </div>
+        <div class="f-actions"><button class="btn-search">بحث</button></div>
+      </div>
+
+      <div class="card">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th><span class="check"></span></th>
+              <th>الكود</th>
+              <th>مستخدم</th>
+              <th>الحالة</th>
+              <th>الدولة</th>
+              <th>النوع</th>
+              <th>تاريخ السفر</th>
+              <th>المبلغ</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="check"></span></td>
+              <td class="code-cell">122474</td>
+              <td><div class="user-cell"><div class="av"><div class="av-i">G</div></div><div><div class="nm">مشعل العتيبي</div><div class="em">meshal@example.com</div></div></div></td>
+              <td><span class="tag purple-bg">جديد</span></td>
+              <td><span class="flag"><span class="fl us"></span> أمريكا</span></td>
+              <td>سياحية</td>
+              <td>27-05-2026</td>
+              <td><strong>944</strong> ر.س</td>
+              <td><button class="act-btn view">عرض</button></td>
+            </tr>
+            <tr>
+              <td><span class="check"></span></td>
+              <td class="code-cell">122473</td>
+              <td><div class="user-cell"><div class="av"><div class="av-i">G</div></div><div><div class="nm">سارة القحطاني</div><div class="em">sara@example.com</div></div></div></td>
+              <td><span class="tag yellow-bg">قيد المراجعة</span></td>
+              <td><span class="flag"><span class="fl uk"></span> بريطانيا</span></td>
+              <td>سياحية</td>
+              <td>15-06-2026</td>
+              <td><strong>944</strong> ر.س</td>
+              <td><button class="act-btn view">عرض</button></td>
+            </tr>
+            <tr>
+              <td><span class="check"></span></td>
+              <td class="code-cell">122472</td>
+              <td><div class="user-cell"><div class="av"><div class="av-i">G</div></div><div><div class="nm">عبدالله المطيري</div><div class="em">abdullah@example.com</div></div></div></td>
+              <td><span class="tag green-bg">موعد محدد</span></td>
+              <td><span class="flag"><span class="fl fr"></span> فرنسا</span></td>
+              <td>سياحية</td>
+              <td>02-07-2026</td>
+              <td><strong>1,888</strong> ر.س</td>
+              <td><button class="act-btn view">عرض</button></td>
+            </tr>
+            <tr>
+              <td><span class="check"></span></td>
+              <td class="code-cell">122471</td>
+              <td><div class="user-cell"><div class="av"><div class="av-i">G</div></div><div><div class="nm">نورة الشهري</div><div class="em">nora@example.com</div></div></div></td>
+              <td><span class="tag green-bg">مكتمل<span class="sub-text">تم إصدار التأشيرة</span></span></td>
+              <td><span class="flag"><span class="fl de"></span> ألمانيا</span></td>
+              <td>دراسية</td>
+              <td>10-08-2026</td>
+              <td><strong>944</strong> ر.س</td>
+              <td><button class="act-btn view">عرض</button></td>
+            </tr>
+            <tr>
+              <td><span class="check"></span></td>
+              <td class="code-cell">122470</td>
+              <td><div class="user-cell"><div class="av"><div class="av-i">G</div></div><div><div class="nm">فهد العنزي</div><div class="em">fahad@example.com</div></div></div></td>
+              <td><span class="tag red-bg">ناقص<span class="sub-text">مستندات لم تكتمل</span></span></td>
+              <td><span class="flag"><span class="fl es"></span> أسبانيا</span></td>
+              <td>سياحية</td>
+              <td>20-06-2026</td>
+              <td><strong>944</strong> ر.س</td>
+              <td><button class="act-btn view">عرض</button></td>
+            </tr>
+            <tr>
+              <td><span class="check"></span></td>
+              <td class="code-cell">122469</td>
+              <td><div class="user-cell"><div class="av"><div class="av-i">G</div></div><div><div class="nm">ريم الزهراني</div><div class="em">reem@example.com</div></div></div></td>
+              <td><span class="tag yellow-bg">قيد المراجعة</span></td>
+              <td><span class="flag"><span class="fl ca"></span> كندا</span></td>
+              <td>سياحية</td>
+              <td>05-09-2026</td>
+              <td><strong>944</strong> ر.س</td>
+              <td><button class="act-btn view">عرض</button></td>
+            </tr>
+            <tr>
+              <td><span class="check"></span></td>
+              <td class="code-cell">122468</td>
+              <td><div class="user-cell"><div class="av"><div class="av-i">G</div></div><div><div class="nm">يوسف العمري</div><div class="em">yousef@example.com</div></div></div></td>
+              <td><span class="tag green-bg">موعد محدد</span></td>
+              <td><span class="flag"><span class="fl it"></span> إيطاليا</span></td>
+              <td>سياحية</td>
+              <td>12-07-2026</td>
+              <td><strong>944</strong> ر.س</td>
+              <td><button class="act-btn view">عرض</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="sb">
+    <div class="sb-i"><span>الصفحة الرئيسية</span></div>
+    <div class="sb-i"><span>المستخدمين</span></div>
+    <div class="sb-i"><span>توثيق الهوية</span></div>
+    <div class="sb-i"><span>المعاملات المالية للمستخدمين</span><span class="ar">▾</span></div>
+    <div class="sb-i"><span>الوحدات السكنية</span></div>
+    <div class="sb-i"><span>التسويق</span><span class="ar">▾</span></div>
+    <div class="sb-i"><span>بند بطاقات الهدايا</span><span class="ar">▾</span></div>
+    <div class="sb-i exp"><span>التأشيرات</span><span class="ar">▾</span></div>
+    <div class="sb-sub">
+      <div class="sb-sub-i a">- الطلبات</div>
+      <div class="sb-sub-i">- الدول</div>
+    </div>
+    <div class="sb-i"><span>الحجوزات</span><span class="ar">▾</span></div>
+    <div class="sb-i"><span>التقييمات</span></div>
+    <div class="sb-i"><span>المحادثات</span><span class="ar">▾</span></div>
+  </div>
+</div>
+
+<!-- ========== PAGE 2: ORDER DETAIL ========== -->
+<div class="page">
+  <div>
+    <div class="top"><div></div><h2 style="font-size:14px; font-weight:700;">تفاصيل الطلب</h2></div>
+
+    <div class="content">
+      <div class="page-head">
+        <div>
+          <h1>طلب رقم 122474</h1>
+          <div class="crumb">الصفحة الرئيسية - التأشيرات - الطلبات - تفاصيل</div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-bd">رجوع</button>
+          <button class="btn btn-green">إرسال واتساب</button>
+          <button class="btn btn-blue">تغيير الحالة</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="detail-grid">
+          <div class="det-block">
+            <h3>بيانات الطلب</h3>
+            <div class="det-row"><span class="l">رقم الطلب</span><span class="v" style="color:var(--blue);">122474</span></div>
+            <div class="det-row"><span class="l">الحالة</span><span class="v"><span class="tag purple-bg">جديد</span></span></div>
+            <div class="det-row"><span class="l">الدولة</span><span class="v"><span class="flag"><span class="fl us"></span> أمريكا</span></span></div>
+            <div class="det-row"><span class="l">نوع التأشيرة</span><span class="v">سياحية</span></div>
+            <div class="det-row"><span class="l">مكان البصمة</span><span class="v">الرياض</span></div>
+            <div class="det-row"><span class="l">تاريخ السفر</span><span class="v">27-05-2026</span></div>
+            <div class="det-row"><span class="l">عدد المسافرين</span><span class="v">1 بالغ</span></div>
+            <div class="det-row"><span class="l">المبلغ</span><span class="v" style="color:var(--green-d);">944 ر.س ✓</span></div>
+            <div class="det-row"><span class="l">تاريخ التقديم</span><span class="v">قبل ساعتين</span></div>
+          </div>
+
+          <div class="det-block">
+            <h3>بيانات العميل</h3>
+            <div class="det-row"><span class="l">الاسم</span><span class="v">Meshal Alotaibi</span></div>
+            <div class="det-row"><span class="l">الجوال</span><span class="v">+9665XXXXXXXX</span></div>
+            <div class="det-row"><span class="l">البريد</span><span class="v">meshal@example.com</span></div>
+            <div class="det-row"><span class="l">اسم الأم</span><span class="v">Mona Alotaibi</span></div>
+            <div class="det-row"><span class="l">جنسية الأم</span><span class="v">سعودي</span></div>
+          </div>
+
+          <div class="det-block" style="grid-column:span 2;">
+            <h3>المستندات (3 ناقصة من 6)</h3>
+            <div class="docs-grid">
+              <div class="doc up"><span>✓ صورة الجواز</span><span style="font-size:10px;">رفعت</span></div>
+              <div class="doc up"><span>✓ صورة شخصية</span><span style="font-size:10px;">رفعت</span></div>
+              <div class="doc up"><span>✓ بيانات الأم</span><span style="font-size:10px;">مكتملة</span></div>
+              <div class="doc miss"><span>⏳ 5 صور 5×5</span><span style="font-size:10px;">قبل البصمة</span></div>
+              <div class="doc miss"><span>⏳ كشف حساب</span><span style="font-size:10px;">قبل البصمة بيومين</span></div>
+              <div class="doc miss"><span>⏳ تعريف بالراتب</span><span style="font-size:10px;">قبل البصمة بيومين</span></div>
+            </div>
+          </div>
+
+          <div class="det-block">
+            <h3>حالة الطلب</h3>
+            <div class="timeline">
+              <div class="tl-i"><div class="tl-d don"></div><span>تم استلام الطلب</span><span class="tm">11:32</span></div>
+              <div class="tl-i"><div class="tl-d cur"></div><span>قيد المراجعة</span><span class="tm">الآن</span></div>
+              <div class="tl-i pn"><div class="tl-d pn"></div><span>تحديد الموعد</span></div>
+              <div class="tl-i pn"><div class="tl-d pn"></div><span>المقابلة</span></div>
+              <div class="tl-i pn"><div class="tl-d pn"></div><span>إصدار التأشيرة</span></div>
+            </div>
+          </div>
+
+          <div class="det-block">
+            <h3>ملاحظات داخلية</h3>
+            <textarea style="width:100%; min-height:120px; padding:10px; border:1px solid var(--bd); border-radius:6px; font-family:inherit; font-size:12px; resize:vertical;" placeholder="اكتب ملاحظة للموظفين..."></textarea>
+            <button class="btn btn-blue" style="margin-top:8px; width:100%;">حفظ الملاحظة</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sb">
+    <div class="sb-i"><span>الصفحة الرئيسية</span></div>
+    <div class="sb-i"><span>المستخدمين</span></div>
+    <div class="sb-i"><span>الوحدات السكنية</span></div>
+    <div class="sb-i"><span>بند بطاقات الهدايا</span><span class="ar">▾</span></div>
+    <div class="sb-i exp"><span>التأشيرات</span><span class="ar">▾</span></div>
+    <div class="sb-sub">
+      <div class="sb-sub-i a">- الطلبات</div>
+      <div class="sb-sub-i">- الدول</div>
+    </div>
+    <div class="sb-i"><span>الحجوزات</span><span class="ar">▾</span></div>
+    <div class="sb-i"><span>التقييمات</span></div>
+    <div class="sb-i"><span>المحادثات</span><span class="ar">▾</span></div>
+  </div>
+</div>
+
+<!-- ========== PAGE 3: COUNTRIES PAGE ========== -->
+<div class="page">
+  <div>
+    <div class="top"><div></div><h2 style="font-size:14px; font-weight:700;">دول التأشيرات</h2></div>
+
+    <div class="content">
+      <div class="page-head">
+        <div>
+          <h1>الدول</h1>
+          <div class="crumb">الصفحة الرئيسية - التأشيرات - الدول</div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-green">تصدير الى ملف csv</button>
+          <button class="btn btn-blue">+ اضافة دولة</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="f-grid">
+          <div class="f-row"><label>اسم الدولة</label><input class="input" placeholder="بحث باسم الدولة"></div>
+          <div class="f-row"><label>الحالة</label><select><option>الكل</option></select></div>
+          <div class="f-row"><label>نوع التأشيرة</label><select><option>الكل</option></select></div>
+        </div>
+        <div class="f-actions"><button class="btn-search">بحث</button></div>
+      </div>
+
+      <div class="card">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th><span class="check"></span></th>
+              <th>الدولة</th>
+              <th>السعر للمسافر</th>
+              <th>الأنواع المتاحة</th>
+              <th>أماكن البصمة</th>
+              <th>إلكترونية</th>
+              <th>المدة المتوقعة</th>
+              <th>الحالة</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="check"></span></td><td><span class="flag"><span class="fl us"></span> <strong>أمريكا</strong></span></td><td><span class="price">944</span> ر.س</td><td>سياحية + دراسية</td><td>الرياض، جدة، الظهران</td><td>—</td><td>2-5 أيام</td><td><span class="tag green-bg">متاح</span></td><td><button class="act-btn">تعديل</button><button class="act-btn del">حذف</button></td></tr>
+            <tr><td><span class="check"></span></td><td><span class="flag"><span class="fl uk"></span> <strong>بريطانيا</strong></span></td><td><span class="price">944</span> ر.س</td><td>سياحية + دراسية</td><td>الرياض</td><td>نعم</td><td>2-5 أيام</td><td><span class="tag green-bg">متاح</span></td><td><button class="act-btn">تعديل</button><button class="act-btn del">حذف</button></td></tr>
+            <tr><td><span class="check"></span></td><td><span class="flag"><span class="fl ca"></span> <strong>كندا</strong></span></td><td><span class="price">944</span> ر.س</td><td>سياحية + دراسية</td><td>الرياض</td><td>—</td><td>2-5 أيام</td><td><span class="tag green-bg">متاح</span></td><td><button class="act-btn">تعديل</button><button class="act-btn del">حذف</button></td></tr>
+            <tr><td><span class="check"></span></td><td><span class="flag"><span class="fl fr"></span> <strong>فرنسا</strong></span></td><td><span class="price">944</span> ر.س</td><td>سياحية</td><td>الرياض، جدة</td><td>—</td><td>2-5 أيام</td><td><span class="tag green-bg">متاح</span></td><td><button class="act-btn">تعديل</button><button class="act-btn del">حذف</button></td></tr>
+            <tr><td><span class="check"></span></td><td><span class="flag"><span class="fl de"></span> <strong>ألمانيا</strong></span></td><td><span class="price">944</span> ر.س</td><td>سياحية</td><td>الرياض، جدة</td><td>—</td><td>2-5 أيام</td><td><span class="tag green-bg">متاح</span></td><td><button class="act-btn">تعديل</button><button class="act-btn del">حذف</button></td></tr>
+            <tr><td><span class="check"></span></td><td><span class="flag"><span class="fl it"></span> <strong>إيطاليا</strong></span></td><td><span class="price">944</span> ر.س</td><td>سياحية</td><td>الرياض، جدة</td><td>—</td><td>2-5 أيام</td><td><span class="tag green-bg">متاح</span></td><td><button class="act-btn">تعديل</button><button class="act-btn del">حذف</button></td></tr>
+            <tr><td><span class="check"></span></td><td><span class="flag"><span class="fl es"></span> <strong>أسبانيا</strong></span></td><td><span class="price">944</span> ر.س</td><td>سياحية</td><td>الرياض</td><td>—</td><td>2-5 أيام</td><td><span class="tag green-bg">متاح</span></td><td><button class="act-btn">تعديل</button><button class="act-btn del">حذف</button></td></tr>
+            <tr><td><span class="check"></span></td><td><span class="flag"><span class="fl nl"></span> <strong>هولندا</strong></span></td><td><span class="price">944</span> ر.س</td><td>سياحية</td><td>الرياض</td><td>—</td><td>2-5 أيام</td><td><span class="tag green-bg">متاح</span></td><td><button class="act-btn">تعديل</button><button class="act-btn del">حذف</button></td></tr>
+            <tr><td><span class="check"></span></td><td><span class="flag"><span class="fl cy"></span> <strong>قبرص</strong></span></td><td><span class="price">944</span> ر.س</td><td>سياحية</td><td>الرياض</td><td>—</td><td>2-5 أيام</td><td><span class="tag green-bg">متاح</span></td><td><button class="act-btn">تعديل</button><button class="act-btn del">حذف</button></td></tr>
+            <tr><td><span class="check"></span></td><td><span class="flag"><span class="fl ru"></span> <strong>روسيا</strong></span></td><td><span class="price">944</span> ر.س</td><td>سياحية</td><td>—</td><td>نعم</td><td>2-5 أيام</td><td><span class="tag green-bg">متاح</span></td><td><button class="act-btn">تعديل</button><button class="act-btn del">حذف</button></td></tr>
+            <tr><td><span class="check"></span></td><td><span class="flag"><span class="fl tz"></span> <strong>تنزانيا</strong></span></td><td><span class="price">944</span> ر.س</td><td>سياحية</td><td>—</td><td>نعم</td><td>2-5 أيام</td><td><span class="tag green-bg">متاح</span></td><td><button class="act-btn">تعديل</button><button class="act-btn del">حذف</button></td></tr>
+            <tr><td><span class="check"></span></td><td><span class="flag"><span class="fl cl"></span> <strong>تشيلي</strong></span></td><td><span class="price">944</span> ر.س</td><td>سياحية</td><td>—</td><td>نعم</td><td>2-5 أيام</td><td><span class="tag green-bg">متاح</span></td><td><button class="act-btn">تعديل</button><button class="act-btn del">حذف</button></td></tr>
+            <tr><td><span class="check"></span></td><td><span class="flag"><span class="fl my"></span> <strong>ماليزيا</strong></span></td><td><span class="price">944</span> ر.س</td><td>سياحية</td><td>—</td><td>نعم</td><td>2-5 أيام</td><td><span class="tag green-bg">متاح</span></td><td><button class="act-btn">تعديل</button><button class="act-btn del">حذف</button></td></tr>
+            <tr><td><span class="check"></span></td><td><span class="flag"><span class="fl sg"></span> <strong>سنغافورة</strong></span></td><td><span class="price">944</span> ر.س</td><td>سياحية</td><td>—</td><td>نعم</td><td>2-5 أيام</td><td><span class="tag green-bg">متاح</span></td><td><button class="act-btn">تعديل</button><button class="act-btn del">حذف</button></td></tr>
+            <tr><td><span class="check"></span></td><td><span class="flag"><span class="fl vn"></span> <strong>فيتنام</strong></span></td><td><span class="price">944</span> ر.س</td><td>سياحية</td><td>—</td><td>نعم</td><td>2-5 أيام</td><td><span class="tag green-bg">متاح</span></td><td><button class="act-btn">تعديل</button><button class="act-btn del">حذف</button></td></tr>
+            <tr><td><span class="check"></span></td><td><span class="flag"><span class="fl in"></span> <strong>الهند</strong></span></td><td><span class="price">944</span> ر.س</td><td>سياحية</td><td>—</td><td>نعم</td><td>2-5 أيام</td><td><span class="tag green-bg">متاح</span></td><td><button class="act-btn">تعديل</button><button class="act-btn del">حذف</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="sb">
+    <div class="sb-i"><span>الصفحة الرئيسية</span></div>
+    <div class="sb-i"><span>المستخدمين</span></div>
+    <div class="sb-i"><span>توثيق الهوية</span></div>
+    <div class="sb-i"><span>المعاملات المالية للمستخدمين</span><span class="ar">▾</span></div>
+    <div class="sb-i"><span>الوحدات السكنية</span></div>
+    <div class="sb-i"><span>التسويق</span><span class="ar">▾</span></div>
+    <div class="sb-i"><span>بند بطاقات الهدايا</span><span class="ar">▾</span></div>
+    <div class="sb-i exp"><span>التأشيرات</span><span class="ar">▾</span></div>
+    <div class="sb-sub">
+      <div class="sb-sub-i">- الطلبات</div>
+      <div class="sb-sub-i a">- الدول</div>
+    </div>
+    <div class="sb-i"><span>الحجوزات</span><span class="ar">▾</span></div>
+    <div class="sb-i"><span>التقييمات</span></div>
+    <div class="sb-i"><span>المحادثات</span><span class="ar">▾</span></div>
+  </div>
+</div>
+
+<!-- ========== PAGE 4: COUNTRY EDIT/ADD ========== -->
+<div class="page">
+  <div>
+    <div class="top"><div></div><h2 style="font-size:14px; font-weight:700;">تعديل دولة</h2></div>
+
+    <div class="content">
+      <div class="page-head">
+        <div>
+          <h1>تعديل دولة - أمريكا</h1>
+          <div class="crumb">الصفحة الرئيسية - التأشيرات - الدول - تعديل</div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-bd">رجوع</button>
+          <button class="btn btn-red">حذف الدولة</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-h">المعلومات الأساسية</div>
+        <div class="form-grid">
+          <div class="fld"><label>اسم الدولة (عربي) <span style="color:var(--red);">*</span></label><input value="أمريكا"></div>
+          <div class="fld"><label>اسم الدولة (إنجليزي) <span style="color:var(--red);">*</span></label><input value="United States"></div>
+          <div class="fld"><label>كود الدولة (ISO)</label><input value="US"></div>
+          <div class="fld"><label>ترتيب العرض في القائمة</label><input value="1" type="number"></div>
+        </div>
+
+        <div class="section-h">السعر</div>
+        <div class="form-grid">
+          <div class="fld"><label>السعر للمسافر الواحد (ر.س) <span style="color:var(--red);">*</span></label><input value="944" type="number"></div>
+          <div class="fld" style="justify-content:flex-end;">
+            <div style="font-size:12px; color:var(--mt); padding:8px 12px; background:#F0F9FF; border-radius:6px; border:1px solid #BAE6FD;">السعر يتضاعف حسب عدد المسافرين تلقائياً. شامل كل شيء (رسوم + خدمة + ضريبة).</div>
+          </div>
+        </div>
+
+        <div class="section-h">أنواع التأشيرات المتاحة</div>
+        <div class="chk-grid">
+          <div class="chk on"><div class="chk-b">✓</div><span>سياحية</span></div>
+          <div class="chk on"><div class="chk-b">✓</div><span>دراسية</span></div>
+          <div class="chk"><div class="chk-b"></div><span>عمل</span></div>
+          <div class="chk"><div class="chk-b"></div><span>زيارة عائلية</span></div>
+          <div class="chk"><div class="chk-b"></div><span>علاج طبي</span></div>
+          <div class="chk"><div class="chk-b"></div><span>ترانزيت</span></div>
+        </div>
+
+        <div class="section-h">أماكن البصمة</div>
+        <div class="chk-grid">
+          <div class="chk on"><div class="chk-b">✓</div><span>الرياض</span></div>
+          <div class="chk on"><div class="chk-b">✓</div><span>جدة</span></div>
+          <div class="chk on"><div class="chk-b">✓</div><span>الظهران</span></div>
+          <div class="chk"><div class="chk-b"></div><span>أبها</span></div>
+          <div class="chk"><div class="chk-b"></div><span>المدينة</span></div>
+          <div class="chk"><div class="chk-b"></div><span>تبوك</span></div>
+        </div>
+
+        <div class="section-h">المدة المتوقعة لإصدار التأشيرة</div>
+        <div class="form-grid">
+          <div class="fld"><label>الحد الأدنى (أيام)</label><input value="2" type="number"></div>
+          <div class="fld"><label>الحد الأقصى (أيام)</label><input value="5" type="number"></div>
+        </div>
+        <div class="fld"><label>ملاحظات إضافية للعميل</label><textarea>قد تستغرق بعض الحالات حتى شهر بسبب إجراءات إدارية من السفارة</textarea></div>
+
+        <div class="section-h">المستندات المطلوبة لهذه الدولة</div>
+        <div style="font-size:12px; color:#991B1B; font-weight:700; margin-bottom:8px;">إلزامي عند التقديم</div>
+        <div class="chk-grid" style="margin-bottom:12px;">
+          <div class="chk on"><div class="chk-b">✓</div><span>الاسم والعائلة</span></div>
+          <div class="chk on"><div class="chk-b">✓</div><span>صورة الجواز</span></div>
+          <div class="chk on"><div class="chk-b">✓</div><span>صورة شخصية</span></div>
+          <div class="chk on"><div class="chk-b">✓</div><span>اسم الأم وجنسيتها</span></div>
+        </div>
+        <div style="font-size:12px; color:#92400E; font-weight:700; margin-bottom:8px;">يمكن تجهيزه لاحقاً</div>
+        <div class="chk-grid">
+          <div class="chk on"><div class="chk-b">✓</div><span>5 صور 5×5</span></div>
+          <div class="chk on"><div class="chk-b">✓</div><span>كشف الحساب</span></div>
+          <div class="chk on"><div class="chk-b">✓</div><span>تعريف بالراتب</span></div>
+          <div class="chk on"><div class="chk-b">✓</div><span>I-20 (للدراسية)</span></div>
+        </div>
+
+        <div class="section-h">إعدادات إضافية</div>
+        <div class="toggle-row"><div class="toggle off"></div><span>تأشيرة إلكترونية (بدون سفارة)</span></div>
+        <div class="toggle-row"><div class="toggle"></div><span>تتطلب مقابلة في السفارة</span></div>
+        <div class="toggle-row"><div class="toggle"></div><span>متاحة للحجز الآن</span></div>
+
+        <div class="btn-row">
+          <button class="btn-bd">إلغاء</button>
+          <button class="btn btn-blue">حفظ التغييرات</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sb">
+    <div class="sb-i"><span>الصفحة الرئيسية</span></div>
+    <div class="sb-i"><span>المستخدمين</span></div>
+    <div class="sb-i"><span>الوحدات السكنية</span></div>
+    <div class="sb-i"><span>بند بطاقات الهدايا</span><span class="ar">▾</span></div>
+    <div class="sb-i exp"><span>التأشيرات</span><span class="ar">▾</span></div>
+    <div class="sb-sub">
+      <div class="sb-sub-i">- الطلبات</div>
+      <div class="sb-sub-i a">- الدول</div>
+    </div>
+    <div class="sb-i"><span>الحجوزات</span><span class="ar">▾</span></div>
+    <div class="sb-i"><span>التقييمات</span></div>
+    <div class="sb-i"><span>المحادثات</span><span class="ar">▾</span></div>
+  </div>
+</div>
+
+</body>
+</html>
